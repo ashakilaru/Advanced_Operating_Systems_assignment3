@@ -1,0 +1,96 @@
+[t=0.00] ADD -> P1 (burst=1.2, priority=2)
+[t=0.00] ADD -> P2 (burst=0.7, priority=1)
+[t=0.00] ADD -> P3 (burst=1.0, priority=3)
+
+=== Round Robin Start (quantum=0.5) ===
+[t=0.00] RUN -> P1 for up to 0.50 (rem=1.20)
+[t=0.50] SWAP -> P1 back to queue (rem=0.70)
+[t=0.50] RUN -> P2 for up to 0.50 (rem=0.70)
+[t=1.00] SWAP -> P2 back to queue (rem=0.20)
+[t=1.00] RUN -> P3 for up to 0.50 (rem=1.00)
+[t=1.50] SWAP -> P3 back to queue (rem=0.50)
+[t=1.50] RUN -> P1 for up to 0.50 (rem=0.70)
+[t=2.00] SWAP -> P1 back to queue (rem=0.20)
+[t=2.00] RUN -> P2 for up to 0.20 (rem=0.20)
+[t=2.20] DONE -> P2
+[t=2.20] RUN -> P3 for up to 0.50 (rem=0.50)
+[t=2.70] SWAP -> P3 back to queue (rem=0.00)
+[t=2.70] RUN -> P1 for up to 0.20 (rem=0.20)
+[t=2.90] DONE -> P1
+[t=2.90] RUN -> P3 for up to 0.00 (rem=0.00)
+[t=2.90] DONE -> P3
+=== Round Robin Complete ===
+
+--- Performance Metrics ---
+PID         Waiting   Turnaround   Response
+--------------------------------------------
+P1           1.7000       2.9000     0.0000
+P2           1.5000       2.2000     0.5000
+P3           1.9000       2.9000     1.0000
+--------------------------------------------
+AVG          1.7000       2.6667     0.5000
+
+[t=0.00] ADD -> P1 (burst=1.2, priority=3)
+[t=0.00] ADD -> P2 (burst=1.0, priority=2)
+[t=0.00] ADD -> P3 (burst=0.8, priority=2)
+
+=== Priority Preemptive Start ===
+[t=0.00] DISPATCH -> P2 (prio=2, rem=1.00)
+[t=0.00] RUN -> P2 for 0.10 (rem=1.00)
+[t=0.10] RUN -> P2 for 0.10 (rem=0.90)
+[t=0.20] RUN -> P2 for 0.10 (rem=0.80)
+[t=0.30] RUN -> P2 for 0.10 (rem=0.70)
+[t=0.40] ADD -> P4 (burst=0.6, priority=0)
+[t=0.40] PREEMPT -> P2 by higher priority=0
+[t=0.40] DISPATCH -> P4 (prio=0, rem=0.60)
+[t=0.40] RUN -> P4 for 0.10 (rem=0.60)
+[t=0.50] RUN -> P4 for 0.10 (rem=0.50)
+[t=0.60] RUN -> P4 for 0.10 (rem=0.40)
+[t=0.70] RUN -> P4 for 0.10 (rem=0.30)
+[t=0.80] RUN -> P4 for 0.10 (rem=0.20)
+[t=0.90] RUN -> P4 for 0.10 (rem=0.10)
+[t=1.00] DONE -> P4
+[t=1.00] DISPATCH -> P3 (prio=2, rem=0.80)
+[t=1.00] RUN -> P3 for 0.10 (rem=0.80)
+[t=1.10] RUN -> P3 for 0.10 (rem=0.70)
+[t=1.20] RUN -> P3 for 0.10 (rem=0.60)
+[t=1.30] RUN -> P3 for 0.10 (rem=0.50)
+[t=1.40] RUN -> P3 for 0.10 (rem=0.40)
+[t=1.50] RUN -> P3 for 0.10 (rem=0.30)
+[t=1.60] RUN -> P3 for 0.10 (rem=0.20)
+[t=1.70] RUN -> P3 for 0.10 (rem=0.10)
+[t=1.80] DONE -> P3
+[t=1.80] DISPATCH -> P2 (prio=2, rem=0.60)
+[t=1.80] RUN -> P2 for 0.10 (rem=0.60)
+[t=1.90] RUN -> P2 for 0.10 (rem=0.50)
+[t=2.00] RUN -> P2 for 0.10 (rem=0.40)
+[t=2.10] RUN -> P2 for 0.10 (rem=0.30)
+[t=2.20] RUN -> P2 for 0.10 (rem=0.20)
+[t=2.30] RUN -> P2 for 0.10 (rem=0.10)
+[t=2.40] DONE -> P2
+[t=2.40] DISPATCH -> P1 (prio=3, rem=1.20)
+[t=2.40] RUN -> P1 for 0.10 (rem=1.20)
+[t=2.50] RUN -> P1 for 0.10 (rem=1.10)
+[t=2.60] RUN -> P1 for 0.10 (rem=1.00)
+[t=2.70] RUN -> P1 for 0.10 (rem=0.90)
+[t=2.80] RUN -> P1 for 0.10 (rem=0.80)
+[t=2.90] RUN -> P1 for 0.10 (rem=0.70)
+[t=3.00] RUN -> P1 for 0.10 (rem=0.60)
+[t=3.10] RUN -> P1 for 0.10 (rem=0.50)
+[t=3.20] RUN -> P1 for 0.10 (rem=0.40)
+[t=3.30] RUN -> P1 for 0.10 (rem=0.30)
+[t=3.40] RUN -> P1 for 0.10 (rem=0.20)
+[t=3.50] RUN -> P1 for 0.10 (rem=0.10)
+[t=3.60] DONE -> P1
+=== Priority Preemptive Complete ===
+
+--- Performance Metrics ---
+PID         Waiting   Turnaround   Response
+--------------------------------------------
+P1           2.4000       3.6000     2.4000
+P2           1.4000       2.4000     0.0000
+P3           1.0000       1.8000     1.0000
+P4           0.0000       0.6000     0.0000
+--------------------------------------------
+AVG          1.2000       2.1000     0.8500
+
